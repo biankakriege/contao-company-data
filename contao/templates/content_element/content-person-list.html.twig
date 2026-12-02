@@ -9,18 +9,18 @@
     {% endblock %}
 
     {% block bk_name %}
-        <div class="person__content">
+        <div class="person__content person-name">
             {% if title|default %} {% set name = title ~ ' ' ~ name %}{% endif %}
-            {% if name|default %}<span class="person__name">{{ name }}</span>{% endif %}
-            {% if companyName|default %}<span class="company__name">{{ companyName }}</span>{% endif %}
+            {% if name|default %}<span class="person__name name">{{ name }}</span>{% endif %}
+            {% if companyName|default %}<span class="company__name company">{{ companyName }}</span>{% endif %}
             {% if position|default %}<span>{{ position }}</span>{% endif %}
         </div>
     {% endblock %}
 
     {% block bk_email %}
         {% if email|default %}
-            <div class="person__content">
-                <span class="label">{{ attribute(attribute(translation, 'email' ),0) }}</span>
+            <div class="person__content person-mail">
+                <span class="label mail">{{ attribute(attribute(translation, 'email' ),0) }}</span>
                 <span class="value">{{ email }}</span>
             </div>
         {% endif %}
@@ -28,17 +28,17 @@
 
     {% block bk_contact %}
         {% if phone|default or mobile|default or fax|default %}
-        <div class="person__content">
+        <div class="person__content person-contact">
             {% if phone|default %}
-                <span class="label">{{ attribute(attribute(translation, 'phone' ),0) }}</span>
+                <span class="label phone">{{ attribute(attribute(translation, 'phone' ),0) }}</span>
                 <a href="tel:{{ phone|tel_href(countryCode|default) }}" class="value" title="{{ phone }}">{{ phone }}</a>
             {% endif %}
             {% if mobile|default %}
-                <span class="label">{{ attribute(attribute(translation, 'mobile' ),0) }}</span>
+                <span class="label mobile">{{ attribute(attribute(translation, 'mobile' ),0) }}</span>
                 <a href="tel:{{ mobile|tel_href(countryCode|default) }}" class="value" title="{{ mobile }}">{{ mobile }}</a>
             {% endif %}
             {% if fax|default %}
-                <span class="label">{{ attribute(attribute(translation, 'fax' ),0) }}</span>
+                <span class="label fax">{{ attribute(attribute(translation, 'fax' ),0) }}</span>
                 <a href="tel:{{ fax|tel_href(countryCode|default) }}" class="value" title="{{ fax }}">{{ fax }}</a>
             {% endif %}
         </div>
@@ -47,13 +47,13 @@
 
     {% block bk_address %}
         {% if street|default or postal|default or city|default or country|default %}
-        <div class="person__content">
+        <div class="person__content person-address">
             {% if street|default %}
-                <span>{{ street }}</span>
+                <span class="street">{{ street }}</span>
             {% endif %}
             <div class="person__address">
                 {% if postal|default %}
-                    <span>{{ postal }}</span>
+                    <span class="postal">{{ postal }}</span>
                 {% endif %}
                 {% if city|default %}
                     <span class="city">{{ city }}</span>
